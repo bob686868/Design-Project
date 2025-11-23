@@ -18,9 +18,52 @@
     --foreground: #ededed;
   }
 }
-
+.button{
+  @apply cursor-pointer bg-neutral-800 hover:bg-neutral-700
+}
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* For Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a; /* very dark */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555; /* dark gray */
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #555 #0a0a0a;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -700px 0; }
+  100% { background-position: 700px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #202020 0%,
+    #2a2a2a 50%,
+    #202020 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.2s infinite;
 }
