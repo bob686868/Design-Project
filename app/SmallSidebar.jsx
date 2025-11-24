@@ -38,7 +38,7 @@ const sidebarItems1 = [
 const SmallSidebar = ({setIsSidebarVisible}) => {
   return (
       <div
-  className={`fixed -mt-1 top-0 -1 ml-2 left-0 h-full w-16 z-[9999] text-sm bg-neutral-950  transition-transform lg:transition-none duration-300
+  className={`fixed -mt-1 top-0 -1  left-0 h-full w-18 z-[9999] text-sm bg-neutral-950  transition-transform lg:transition-none duration-300
    
   `}
 >     

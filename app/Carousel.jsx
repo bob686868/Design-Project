@@ -4,82 +4,72 @@ import Category from "./Category";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 const topics = [
-  "All",
-  "Programming",
-  "Music",
-  "Gaming",
-  "Mixes",
-  "Podcasts",
-  "Live",
-  "AI",
-  "Physics",
-  "News",
-  "Recently uploaded",
-  "Watched",
+  "All","Programming","Music","Gaming","Mixes","Podcasts","Live","AI","Physics",
+  "News","Recently uploaded","Watched","Movies","Sports","Technology",
+  "Education","Comedy","Travel","Fashion","Health & Fitness","Cooking","DIY"
 ];
 
 const Carousel = () => {
-  let [active, setActive] = useState("All");
-  let [offset, setOffset] = useState(-10);
-  const [width, setWidth] = useState(0);
+  const [active, setActive] = useState("All");
+  const [offset, setOffset] = useState(0);
+  const [maxOffset, setMaxOffset] = useState(0);
+  const carouselRef = useRef();
 
-  let carouselRef = useRef();
-  const [totalWidth, setTotalWidth] = useState(0);
-
-  // Measure widths after first render
+  // Measure width on mount + resize
   useEffect(() => {
-    setWidth(window.innerWidth);
-
     const measure = () => {
-      if (carouselRef.current) {
-        setTotalWidth(carouselRef.current.scrollWidth);
-      }
+      if (!carouselRef.current) return;
+
+      const totalWidth = carouselRef.current.scrollWidth;
+      const viewportWidth = window.innerWidth;
+
+      setMaxOffset(Math.max(0, totalWidth - viewportWidth));
     };
 
     measure();
-    window.addEventListener("resize", () => {
-      setWidth(window.innerWidth);
-      measure();
-    });
+    window.addEventListener("resize", measure);
 
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  const maxOffset = Math.max(0, totalWidth - width);
+  const moveRight = () => {
+    setOffset((prev) => Math.min(prev + 120, maxOffset));
+  };
 
-  function moveRight() {
-    setOffset((prev) => Math.min(prev + 100, maxOffset + 20));
-  }
-
-  function moveLeft() {
-    setOffset((prev) => Math.max(prev - 100, -10));
-  }
+  const moveLeft = () => {
+    setOffset((prev) => Math.max(prev - 120, 0));
+  };
 
   return (
-    <div className="relative w-full">
-      {/* LEFT BUTTON */}
-      {offset > 10 && (
+    <div className="relative mt-6 ">
+
+      {/* LEFT ARROW */}
+      {offset > 0 && (
         <MdKeyboardArrowLeft
-          className="absolute left-2 -top-9 w-10 h-10 z-50 bg-neutral-900 rounded-full cursor-pointer"
+          className="absolute left-2 md:left-17 -top-1 w-10 h-10 z-5000 bg-neutral-900 rounded-full cursor-pointer"
           onClick={moveLeft}
         />
       )}
 
       {/* CAROUSEL */}
       <div
-        className="flex gap-x-3 whitespace-nowrap transition duration-200 fixed top-20 left-0"
         ref={carouselRef}
-        style={{ transform: `translateX(${-offset}px)` }}
+        className="
+          flex gap-x-3 whitespace-nowrap transition-transform duration-200 
+          
+          ml-[10px] md:ml-[100px]
+        "
+        style={{ transform: `translateX(-${offset}px)` }}
       >
         {topics.map((t) => (
           <Category key={t} text={t} active={active} setActive={setActive} />
         ))}
       </div>
 
-      {/* RIGHT BUTTON */}
+      {/* RIGHT ARROW */}
       {offset < maxOffset && (
         <MdKeyboardArrowRight
-          className="absolute right-2 -top-9 w-10 h-10 z-50 bg-neutral-900 rounded-full cursor-pointer"
+          className="absolute right-2  -top-1  w-10 h-10 z-50 bg-neutral-900 rounded-full cursor-pointer"
           onClick={moveRight}
         />
       )}
